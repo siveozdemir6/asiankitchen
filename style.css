@@ -1,0 +1,202 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-body: #f3f4f6;
+  --card-bg: #ffffff;
+  --primary: #ff6a23;
+  --primary-soft: rgba(255, 106, 35, 0.08);
+  --text-main: #1f2933;
+  --text-muted: #6b7280;
+  --border-soft: #e5e7eb;
+  --radius-lg: 18px;
+  --shadow-soft: 0 18px 30px rgba(15, 23, 42, 0.08);
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px 40px;
+  background: radial-gradient(circle at top, #ffe5d5 0, #f3f4f6 45%, #e5e7eb 100%);
+  font-family: "Zilla Slab", serif;
+  color: var(--text-main);
+}
+
+.menu-wrapper {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+
+.menu-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.brand-title {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(2.8rem, 5vw, 3.4rem);
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.brand-subtitle {
+  font-size: 0.98rem;
+  color: var(--text-muted);
+}
+
+.brand-subtitle span {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* BUTTONS */
+
+.btn-container {
+  margin-top: 8px;
+}
+
+.filter-btn {
+  border: 1px solid var(--border-soft);
+  background-color: #fff;
+  color: var(--text-main);
+  font-size: 0.9rem;
+  padding: 8px 16px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.filter-btn:hover {
+  border-color: var(--primary);
+  background-color: var(--primary-soft);
+}
+
+.filter-btn.active {
+  background-color: var(--primary);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(255, 106, 35, 0.35);
+}
+
+/* INFO BAR */
+
+.menu-info-bar {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.menu-info-bar span + span::before {
+  content: "•";
+  margin: 0 6px;
+}
+
+/* MENU CARDS */
+
+.section-center {
+  margin-top: 8px;
+}
+
+/* kart */
+.menu-item {
+  background-color: var(--card-bg);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(15, 23, 42, 0.03);
+}
+
+/* resim */
+.menu-item img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+/* içerik */
+.menu-info {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.menu-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.menu-price {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* kategori etiketi */
+
+.menu-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.menu-category-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.menu-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* RESPONSIVE GRID */
+
+@media (min-width: 576px) {
+  .menu-item {
+    flex-direction: column;
+  }
+
+  .menu-item img {
+    height: 220px;
+  }
+}
+
+@media (min-width: 768px) {
+  .section-center {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .menu-main.container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+@media (min-width: 992px) {
+  .section-center {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
